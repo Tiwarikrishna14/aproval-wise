@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -23,6 +23,7 @@ import {
 import { Logo } from "./logo";
 import { useRole, type Role } from "@/lib/role-context";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/lib/auth-context";
 
 type NavItem = { label: string; to: string; icon: LucideIcon };
 
@@ -87,8 +88,15 @@ function navForRole(role: Role): NavItem[] {
 
 export function Sidebar() {
   const { role } = useRole();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const nav = navForRole(role);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  async function handleLogout() {
+    await logout();
+    navigate({ to: "/login", replace: true });
+  }
 
   return (
     <aside className="hidden lg:flex sticky top-0 h-screen w-64 shrink-0 flex-col bg-navy text-navy-foreground border-r border-navy-border">
@@ -98,11 +106,18 @@ export function Sidebar() {
       <div className="mx-4 mb-3 border-t border-navy-border" />
       <nav className="flex-1 overflow-y-auto px-3 pb-4">
         <div className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-navy-muted">
-          {role === "customer" ? "Customer Portal" : role === "admin" ? "Admin Console" : role === "approver" ? "Approver Workspace" : "Verifier Workspace"}
+          {role === "customer"
+            ? "Customer Portal"
+            : role === "admin"
+              ? "Admin Console"
+              : role === "approver"
+                ? "Approver Workspace"
+                : "Verifier Workspace"}
         </div>
         <ul className="space-y-0.5">
           {nav.map((item) => {
-            const active = pathname === item.to || (item.to !== "/" && pathname.startsWith(item.to));
+            const active =
+              pathname === item.to || (item.to !== "/" && pathname.startsWith(item.to));
             const Icon = item.icon;
             return (
               <li key={item.to}>
@@ -115,7 +130,12 @@ export function Sidebar() {
                       : "text-navy-foreground/80 hover:bg-navy-hover hover:text-white",
                   )}
                 >
-                  <Icon className={cn("h-4 w-4 shrink-0", active ? "text-primary" : "text-navy-muted group-hover:text-white")} />
+                  <Icon
+                    className={cn(
+                      "h-4 w-4 shrink-0",
+                      active ? "text-primary" : "text-navy-muted group-hover:text-white",
+                    )}
+                  />
                   <span className="truncate">{item.label}</span>
                 </Link>
               </li>
@@ -125,7 +145,11 @@ export function Sidebar() {
       </nav>
       <div className="mx-4 border-t border-navy-border" />
       <div className="p-3">
-        <button className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-[13.5px] font-medium text-navy-foreground/80 hover:bg-navy-hover hover:text-white">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-[13.5px] font-medium text-navy-foreground/80 hover:bg-navy-hover hover:text-white"
+        >
           <LogOut className="h-4 w-4" />
           Logout
         </button>

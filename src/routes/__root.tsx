@@ -1,6 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -11,7 +10,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { AppShell } from "@/components/app-shell";
+import { AuthGate } from "@/components/auth-gate";
+import { AuthProvider } from "@/lib/auth-context";
 
 function NotFoundComponent() {
   return (
@@ -85,15 +85,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Dashboard — StockFlow B2B" },
-      { name: "twitter:description", content: "Overview of orders, approvals, and stock activity." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fddfa247-b996-4545-b660-dc0d8d90f514/id-preview-7d3ef5eb--1e5204f1-02b6-4f64-a8eb-cc3eccd0a084.lovable.app-1783681520596.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fddfa247-b996-4545-b660-dc0d8d90f514/id-preview-7d3ef5eb--1e5204f1-02b6-4f64-a8eb-cc3eccd0a084.lovable.app-1783681520596.png" },
+      {
+        name: "twitter:description",
+        content: "Overview of orders, approvals, and stock activity.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fddfa247-b996-4545-b660-dc0d8d90f514/id-preview-7d3ef5eb--1e5204f1-02b6-4f64-a8eb-cc3eccd0a084.lovable.app-1783681520596.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fddfa247-b996-4545-b660-dc0d8d90f514/id-preview-7d3ef5eb--1e5204f1-02b6-4f64-a8eb-cc3eccd0a084.lovable.app-1783681520596.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -122,9 +136,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AppShell>
-        <Outlet />
-      </AppShell>
+      <AuthProvider>
+        <AuthGate />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
