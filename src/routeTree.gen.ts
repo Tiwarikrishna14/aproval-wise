@@ -16,6 +16,7 @@ import { Route as RolesRouteImport } from './routes/roles'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as AuditLogsRouteImport } from './routes/audit-logs'
@@ -29,6 +30,11 @@ import { Route as OrdersNewRouteImport } from './routes/orders.new'
 import { Route as OrdersIdRouteImport } from './routes/orders.$id'
 import { Route as InventorySkuRouteImport } from './routes/inventory.$sku'
 import { Route as ApprovalsIdRouteImport } from './routes/approvals.$id'
+import { Route as ApiOrdersRouteImport } from './routes/api.orders'
+import { Route as ApiOrdersIdRouteImport } from './routes/api.orders.$id'
+import { Route as ApiAuthMeRouteImport } from './routes/api.auth.me'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
+import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
 
 const WorkflowsRoute = WorkflowsRouteImport.update({
   id: '/workflows',
@@ -63,6 +69,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const NotificationsRoute = NotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -130,12 +141,38 @@ const ApprovalsIdRoute = ApprovalsIdRouteImport.update({
   path: '/approvals/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOrdersRoute = ApiOrdersRouteImport.update({
+  id: '/api/orders',
+  path: '/api/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOrdersIdRoute = ApiOrdersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiOrdersRoute,
+} as any)
+const ApiAuthMeRoute = ApiAuthMeRouteImport.update({
+  id: '/api/auth/me',
+  path: '/api/auth/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/audit-logs': typeof AuditLogsRoute
   '/customers': typeof CustomersRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/notifications': typeof NotificationsRoute
   '/products': typeof ProductsRoute
   '/reports': typeof ReportsRoute
@@ -143,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/stock-verification': typeof StockVerificationRoute
   '/workflows': typeof WorkflowsRoute
+  '/api/orders': typeof ApiOrdersRouteWithChildren
   '/approvals/$id': typeof ApprovalsIdRoute
   '/inventory/$sku': typeof InventorySkuRoute
   '/orders/$id': typeof OrdersIdRoute
@@ -152,12 +190,17 @@ export interface FileRoutesByFullPath {
   '/inventory/': typeof InventoryIndexRoute
   '/orders/': typeof OrdersIndexRoute
   '/stock-requests/': typeof StockRequestsIndexRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/orders/$id': typeof ApiOrdersIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/audit-logs': typeof AuditLogsRoute
   '/customers': typeof CustomersRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/notifications': typeof NotificationsRoute
   '/products': typeof ProductsRoute
   '/reports': typeof ReportsRoute
@@ -165,6 +208,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/stock-verification': typeof StockVerificationRoute
   '/workflows': typeof WorkflowsRoute
+  '/api/orders': typeof ApiOrdersRouteWithChildren
   '/approvals/$id': typeof ApprovalsIdRoute
   '/inventory/$sku': typeof InventorySkuRoute
   '/orders/$id': typeof OrdersIdRoute
@@ -174,6 +218,10 @@ export interface FileRoutesByTo {
   '/inventory': typeof InventoryIndexRoute
   '/orders': typeof OrdersIndexRoute
   '/stock-requests': typeof StockRequestsIndexRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/orders/$id': typeof ApiOrdersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -181,6 +229,7 @@ export interface FileRoutesById {
   '/audit-logs': typeof AuditLogsRoute
   '/customers': typeof CustomersRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
   '/notifications': typeof NotificationsRoute
   '/products': typeof ProductsRoute
   '/reports': typeof ReportsRoute
@@ -188,6 +237,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/stock-verification': typeof StockVerificationRoute
   '/workflows': typeof WorkflowsRoute
+  '/api/orders': typeof ApiOrdersRouteWithChildren
   '/approvals/$id': typeof ApprovalsIdRoute
   '/inventory/$sku': typeof InventorySkuRoute
   '/orders/$id': typeof OrdersIdRoute
@@ -197,6 +247,10 @@ export interface FileRoutesById {
   '/inventory/': typeof InventoryIndexRoute
   '/orders/': typeof OrdersIndexRoute
   '/stock-requests/': typeof StockRequestsIndexRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/orders/$id': typeof ApiOrdersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -205,6 +259,7 @@ export interface FileRouteTypes {
     | '/audit-logs'
     | '/customers'
     | '/faq'
+    | '/login'
     | '/notifications'
     | '/products'
     | '/reports'
@@ -212,6 +267,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/stock-verification'
     | '/workflows'
+    | '/api/orders'
     | '/approvals/$id'
     | '/inventory/$sku'
     | '/orders/$id'
@@ -221,12 +277,17 @@ export interface FileRouteTypes {
     | '/inventory/'
     | '/orders/'
     | '/stock-requests/'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/orders/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/audit-logs'
     | '/customers'
     | '/faq'
+    | '/login'
     | '/notifications'
     | '/products'
     | '/reports'
@@ -234,6 +295,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/stock-verification'
     | '/workflows'
+    | '/api/orders'
     | '/approvals/$id'
     | '/inventory/$sku'
     | '/orders/$id'
@@ -243,12 +305,17 @@ export interface FileRouteTypes {
     | '/inventory'
     | '/orders'
     | '/stock-requests'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/orders/$id'
   id:
     | '__root__'
     | '/'
     | '/audit-logs'
     | '/customers'
     | '/faq'
+    | '/login'
     | '/notifications'
     | '/products'
     | '/reports'
@@ -256,6 +323,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/stock-verification'
     | '/workflows'
+    | '/api/orders'
     | '/approvals/$id'
     | '/inventory/$sku'
     | '/orders/$id'
@@ -265,6 +333,10 @@ export interface FileRouteTypes {
     | '/inventory/'
     | '/orders/'
     | '/stock-requests/'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/orders/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -272,6 +344,7 @@ export interface RootRouteChildren {
   AuditLogsRoute: typeof AuditLogsRoute
   CustomersRoute: typeof CustomersRoute
   FaqRoute: typeof FaqRoute
+  LoginRoute: typeof LoginRoute
   NotificationsRoute: typeof NotificationsRoute
   ProductsRoute: typeof ProductsRoute
   ReportsRoute: typeof ReportsRoute
@@ -279,6 +352,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   StockVerificationRoute: typeof StockVerificationRoute
   WorkflowsRoute: typeof WorkflowsRoute
+  ApiOrdersRoute: typeof ApiOrdersRouteWithChildren
   ApprovalsIdRoute: typeof ApprovalsIdRoute
   InventorySkuRoute: typeof InventorySkuRoute
   OrdersIdRoute: typeof OrdersIdRoute
@@ -288,6 +362,9 @@ export interface RootRouteChildren {
   InventoryIndexRoute: typeof InventoryIndexRoute
   OrdersIndexRoute: typeof OrdersIndexRoute
   StockRequestsIndexRoute: typeof StockRequestsIndexRoute
+  ApiAuthLoginRoute: typeof ApiAuthLoginRoute
+  ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
+  ApiAuthMeRoute: typeof ApiAuthMeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -339,6 +416,13 @@ declare module '@tanstack/react-router' {
       path: '/notifications'
       fullPath: '/notifications'
       preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -432,14 +516,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApprovalsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/orders': {
+      id: '/api/orders'
+      path: '/api/orders'
+      fullPath: '/api/orders'
+      preLoaderRoute: typeof ApiOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/orders/$id': {
+      id: '/api/orders/$id'
+      path: '/$id'
+      fullPath: '/api/orders/$id'
+      preLoaderRoute: typeof ApiOrdersIdRouteImport
+      parentRoute: typeof ApiOrdersRoute
+    }
+    '/api/auth/me': {
+      id: '/api/auth/me'
+      path: '/api/auth/me'
+      fullPath: '/api/auth/me'
+      preLoaderRoute: typeof ApiAuthMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface ApiOrdersRouteChildren {
+  ApiOrdersIdRoute: typeof ApiOrdersIdRoute
+}
+
+const ApiOrdersRouteChildren: ApiOrdersRouteChildren = {
+  ApiOrdersIdRoute: ApiOrdersIdRoute,
+}
+
+const ApiOrdersRouteWithChildren = ApiOrdersRoute._addFileChildren(
+  ApiOrdersRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuditLogsRoute: AuditLogsRoute,
   CustomersRoute: CustomersRoute,
   FaqRoute: FaqRoute,
+  LoginRoute: LoginRoute,
   NotificationsRoute: NotificationsRoute,
   ProductsRoute: ProductsRoute,
   ReportsRoute: ReportsRoute,
@@ -447,6 +579,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   StockVerificationRoute: StockVerificationRoute,
   WorkflowsRoute: WorkflowsRoute,
+  ApiOrdersRoute: ApiOrdersRouteWithChildren,
   ApprovalsIdRoute: ApprovalsIdRoute,
   InventorySkuRoute: InventorySkuRoute,
   OrdersIdRoute: OrdersIdRoute,
@@ -456,7 +589,20 @@ const rootRouteChildren: RootRouteChildren = {
   InventoryIndexRoute: InventoryIndexRoute,
   OrdersIndexRoute: OrdersIndexRoute,
   StockRequestsIndexRoute: StockRequestsIndexRoute,
+  ApiAuthLoginRoute: ApiAuthLoginRoute,
+  ApiAuthLogoutRoute: ApiAuthLogoutRoute,
+  ApiAuthMeRoute: ApiAuthMeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
